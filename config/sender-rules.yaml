@@ -1,0 +1,61 @@
+# Deterministic sender rules — checked BEFORE any model classification.
+# A match here settles the thread with zero judgment and zero body reads.
+#
+# Schema:
+#   match:   full address, or "@domain" suffix (case-insensitive substring of the
+#            sender address; "@domain" matches any address at that domain or subdomain)
+#   label:   canonical label to apply (see config/labels.json)
+#   archive: true = remove from INBOX and add "Archived by Notion Agent"
+#   signal:  true = also apply "Signal" label before archiving (Tier 3 will mine it)
+#   family:  true = family sender; always Reply, stays in inbox, Tier 2 drafts with persona rules
+#   note:    human-readable rationale (not read at runtime; keep short)
+#
+# Maintenance: Tier 1 proposes additions in its run summary when an unknown sender
+# recurs 3+ times. Additions are committed from an interactive session — routines
+# treat this file as read-only.
+
+rules:
+  # ── Family (always Reply, never archive) ─────────────────────────────
+  - {match: "barbaraluciam@gmail.com",      label: Reply, family: true, note: "Barbara McKay"}
+  - {match: "fgavellone@protonmail.com",    label: Reply, family: true, note: "Frank Avellone"}
+  - {match: "avellone1@sbcglobal.net",      label: Reply, family: true, note: "Frank Avellone"}
+  - {match: "frankavellonelaw@gmail.com",   label: Reply, family: true, note: "Frank Avellone"}
+
+  # ── Financial / transactional / system → FYI, archive ────────────────
+  - {match: "service@paypal.com",           label: FYI, archive: true}
+  - {match: "@chase.com",                   label: FYI, archive: true}
+  - {match: "@citi.com",                    label: FYI, archive: true}
+  - {match: "@discover.com",                label: FYI, archive: true}
+  - {match: "@americanexpress.com",         label: FYI, archive: true}
+  - {match: "@firsttechfed.com",            label: FYI, archive: true}
+  - {match: "estatement@cefcu.com",         label: FYI, archive: true}
+  - {match: "@investordelivery.com",        label: FYI, archive: true, note: "Vanguard e-delivery"}
+  - {match: "noreply@plaid.com",            label: FYI, archive: true}
+  - {match: "@messaging.squareup.com",      label: FYI, archive: true}
+  - {match: "donotreply@afterpay.com",      label: FYI, archive: true}
+  - {match: "@informeddelivery.usps.com",   label: FYI, archive: true}
+  - {match: "calendar-notification@google.com", label: FYI, archive: true}
+  - {match: "no-reply@deel.support",        label: FYI, archive: true}
+  - {match: "noreply@e.headway.co",         label: FYI, archive: true, note: "high volume — Gmail filter candidate"}
+  - {match: "support@poshmark.com",         label: FYI, archive: true}
+  - {match: "donotreply@upwork.com",        label: FYI, archive: true}
+  - {match: "survey@upwork.com",            label: FYI, archive: true}
+  - {match: "listings@redfin.com",          label: FYI, archive: true, note: "listing alerts"}
+
+  # ── Marketing → archive ──────────────────────────────────────────────
+  - {match: "@email.tidal.com",             label: Marketing, archive: true}
+  - {match: "@info.tidal.com",              label: Marketing, archive: true}
+  - {match: "@updates.bandsintown.com",     label: Marketing, archive: true}
+  - {match: "hello@partnerstackmail.com",   label: Marketing, archive: true}
+  - {match: "@mail.joinleland.com",         label: Marketing, archive: true}
+  - {match: "hello@app.goodword.com",       label: Marketing, archive: true}
+
+  # ── Newsletters, gate PASSES (goal-mapped → Signal for Tier 3) ───────
+  - {match: "newsletter@centerforfiction.org", label: Newsletters, archive: true, signal: true, note: "literary → Query Fear Algo / Noir in Green"}
+  - {match: "@news.renewables.org",         label: Newsletters, archive: true, signal: true, note: "climate → Advance Climate Career"}
+  - {match: "climate@socialists.nyc",       label: Newsletters, archive: true, signal: true, note: "civic/climate → Civic Engagement"}
+
+  # ── Newsletters, gate judged at runtime (sender alone not decisive) ──
+  - {match: "@celesta.vc",                  label: Newsletters, archive: true, note: "VC newsletter — gate on subject"}
+  - {match: "hello@wefunder.com",           label: Newsletters, archive: true, note: "gate on subject"}
+  - {match: "@decilehubmail.com",           label: FYI, archive: true, note: "product updates"}

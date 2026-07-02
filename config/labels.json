@@ -1,0 +1,34 @@
+{
+  "account": "rjmckayiv@gmail.com",
+  "springbranch_alias": "robert@springbranch.partners",
+  "labels": {
+    "Reply": "Label_8246006494034532062",
+    "Follow Up": "Label_8150903034372384094",
+    "Action": "Label_117",
+    "FYI": "Label_109",
+    "Marketing": "Label_114",
+    "Newsletters": "Label_118",
+    "Springbranch": "Label_8279485846959165822",
+    "Archived by Notion Agent": "Label_116",
+    "Signal": "Label_120",
+    "Tier 2 Done": "Label_121",
+    "Tier 3 Done": "Label_122"
+  },
+  "system_labels": ["INBOX", "SPAM", "TRASH", "IMPORTANT", "UNREAD", "STARRED"],
+  "queries": {
+    "tier1_untriaged": "in:inbox -label:Label_8246006494034532062 -label:Label_8150903034372384094 -label:Label_117 -label:Label_109 -label:Label_114 -label:Label_118",
+    "tier1_reply_resolution": "in:inbox label:Label_8246006494034532062",
+    "tier2_queue": "in:inbox {label:Label_8246006494034532062 label:Label_117} -label:Label_121",
+    "tier3_newsletter_queue": "label:Label_120 -label:Label_122",
+    "tier3_workstream_literary": "(subject:query OR subject:submission OR subject:manuscript OR subject:\"full request\" OR subject:\"partial request\" OR subject:QueryManager) newer_than:14d -label:Label_122",
+    "tier3_workstream_jobs": "(subject:application OR subject:candidacy OR subject:\"your application\" OR subject:\"moving forward\" OR subject:\"next steps\" OR subject:interview OR subject:position) {from:greenhouse.io from:lever.co from:workday.com from:icims.com from:taleo.net from:jobvite.com from:smartrecruiters.com from:myworkdayjobs.com} newer_than:14d -label:Label_122"
+  },
+  "notion_data_sources": {
+    "life_goals": "collection://35f01712-9793-80d9-a30a-000b32d3c152",
+    "people": "collection://d0fba696-df81-4ae9-b43d-ed2bc674edbf",
+    "organizations": "collection://37743ee8-aebd-499f-9cd2-c36cb3b8c134",
+    "touchpoints": "collection://9ca6df13-01dc-4e96-857e-626c077fd8d8",
+    "literary_agents": "collection://734bb170-b247-48c0-9196-90432af742e9",
+    "job_applications": "collection://38fe6a14-1e05-4f43-a1ed-9679118ef9f6"
+  }
+}
