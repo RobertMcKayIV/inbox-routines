@@ -1,0 +1,16 @@
+{
+  "_comment": "Deterministic sender rules applied before any judgment call in Tier 1. Match on exact address first, then domain. action: 'archive' means label + Agent/Archived + remove INBOX. The triage routine appends to 'rules' when a sender is confirmed 3+ times, and tracks near-misses in 'candidates'. Senders promoted to native Gmail filters can be moved to 'promoted' (kept for reference; filters handle them before we ever see them).",
+  "rules": [
+    { "match": "domain", "value": "greenhouse.io", "label": "FYI", "action": "keep", "note": "job app ATS — workstream, intel routine reads these" },
+    { "match": "domain", "value": "lever.co", "label": "FYI", "action": "keep", "note": "job app ATS" },
+    { "match": "domain", "value": "myworkdayjobs.com", "label": "FYI", "action": "keep", "note": "job app ATS" },
+    { "match": "domain", "value": "icims.com", "label": "FYI", "action": "keep", "note": "job app ATS" },
+    { "match": "domain", "value": "smartrecruiters.com", "label": "FYI", "action": "keep", "note": "job app ATS" },
+    { "match": "address", "value": "barbaraluciam@gmail.com", "label": "Reply", "action": "keep", "note": "family — Barbara McKay" },
+    { "match": "address", "value": "fgavellone@protonmail.com", "label": "Reply", "action": "keep", "note": "family — Frank Avellone" },
+    { "match": "address", "value": "avellone1@sbcglobal.net", "label": "Reply", "action": "keep", "note": "family — Frank Avellone" },
+    { "match": "address", "value": "frankavellonelaw@gmail.com", "label": "Reply", "action": "keep", "note": "family — Frank Avellone" }
+  ],
+  "candidates": {},
+  "promoted": []
+}
