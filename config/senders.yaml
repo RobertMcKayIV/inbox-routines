@@ -1,0 +1,49 @@
+# Deterministic sender rules — Tier 1 applies these BEFORE any judgment call.
+# Match on the From address (substring match on the domain part is fine for the
+# patterns shown). Only no-reply / bulk senders belong here. Escape hatch: if the
+# snippet clearly shows a real person writing directly to Robert, judgment wins
+# over this table.
+#
+# Actions:
+#   marketing   -> label Marketing + Archived-marker, archive
+#   fyi         -> label FYI + Archived-marker, archive
+#   newsletter  -> label Newsletters, run the priority gate (pass -> +Signal), then archive
+#   signal      -> label Newsletters + Signal (auto gate-pass), archive; Tier 3 reads it
+#   family      -> label Reply + Tier 2 Queue + Gmail IMPORTANT, stay in inbox
+
+marketing:
+  - ebay@ebay.com
+  - ebay@reply.ebay.com
+  - "*@members.ebay.com"
+  - info@mail.joinleland.com
+  - fandangoathome@movies.fandango.com
+  - info@e.gesa.com
+  - member_support@email.consumerreports.org
+
+fyi:
+  - notifications-noreply@linkedin.com
+  - "no-reply*@slack.com"
+  - uspsinformeddelivery@email.informeddelivery.usps.com
+  - calendar-notification@google.com
+  - no_reply@communications.paypal.com
+  - noreply@actblue.com
+  - "invoice+statements*@stripe.com"
+  - affirm-confirmation@affirm.com
+  - citicards@info6.citi.com
+  - notifications@fedex.com
+  - no_reply@email.apple.com
+  - developer@email.apple.com
+
+newsletter:
+  - newsletters-noreply@linkedin.com
+
+signal:
+  # QueryTracker digests are literary-workstream intel (Write and Publish Novels),
+  # not noise — auto pass the gate so Tier 3 sees them.
+  - query@querytracker.com
+
+family:
+  - barbaraluciam@gmail.com          # Barbara McKay
+  - fgavellone@protonmail.com        # Frank Avellone
+  - avellone1@sbcglobal.net          # Frank Avellone
+  - frankavellonelaw@gmail.com       # Frank Avellone
