@@ -1,0 +1,43 @@
+{
+  "_readme": [
+    "Deterministic sender -> disposition rules. Tier 1 applies these mechanically,",
+    "BEFORE any model classification, in file order (first match wins).",
+    "Match fields (all optional, AND-ed): from_address (exact, lowercase),",
+    "from_domain (exact, lowercase, no @), subject_contains (case-insensitive).",
+    "Disposition fields: labels (array of category label names), archive (bool),",
+    "tier2 (bool, queue for deep pass), note (free text for humans).",
+    "Rules are suggested by Tier 1 runs but only added by Robert (or set",
+    "auto_learn_rules=true in settings.json to let routines commit additions).",
+    "Senders better handled with ZERO tokens should graduate to real Gmail filters."
+  ],
+  "rules": [
+    {
+      "match": { "from_address": "barbaraluciam@gmail.com" },
+      "labels": ["Reply"],
+      "archive": false,
+      "tier2": true,
+      "note": "Barbara McKay - family VIP, special draft handling in Tier 2"
+    },
+    {
+      "match": { "from_address": "fgavellone@protonmail.com" },
+      "labels": ["Reply"],
+      "archive": false,
+      "tier2": true,
+      "note": "Frank Avellone - family VIP"
+    },
+    {
+      "match": { "from_address": "avellone1@sbcglobal.net" },
+      "labels": ["Reply"],
+      "archive": false,
+      "tier2": true,
+      "note": "Frank Avellone - family VIP"
+    },
+    {
+      "match": { "from_address": "frankavellonelaw@gmail.com" },
+      "labels": ["Reply"],
+      "archive": false,
+      "tier2": true,
+      "note": "Frank Avellone - family VIP"
+    }
+  ]
+}

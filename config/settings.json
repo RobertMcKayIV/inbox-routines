@@ -1,0 +1,35 @@
+{
+  "mode": "dry-run",
+  "notify_on_clean_run": true,
+  "auto_learn_rules": false,
+  "accounts": {
+    "primary": "rjmckayiv@gmail.com",
+    "alias": "robert@springbranch.partners"
+  },
+  "tier1": {
+    "max_threads_per_run": 25,
+    "reactivity_window": "1d",
+    "backlog_alert_threshold": 75
+  },
+  "tier2": {
+    "max_threads_per_run": 10,
+    "max_concurrent_subagents": 2,
+    "threads_per_subagent": 3,
+    "stale_reply_age_days": 7
+  },
+  "tier3": {
+    "newsletter_lookback": "7d",
+    "workstream_lookback": "14d",
+    "max_newsletters_per_run": 15
+  },
+  "notion": {
+    "life_goals_ds": "collection://35f01712-9793-80d9-a30a-000b32d3c152",
+    "people_ds": "collection://d0fba696-df81-4ae9-b43d-ed2bc674edbf",
+    "organizations_ds": "collection://37743ee8-aebd-499f-9cd2-c36cb3b8c134",
+    "touchpoints_ds": "collection://9ca6df13-01dc-4e96-857e-626c077fd8d8",
+    "literary_agents_ds": "collection://734bb170-b247-48c0-9196-90432af742e9",
+    "job_applications_ds": "collection://38fe6a14-1e05-4f43-a1ed-9679118ef9f6",
+    "proposals_page": null,
+    "digest_parent_page": null
+  }
+}
