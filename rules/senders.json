@@ -1,0 +1,42 @@
+{
+  "_comment": "Tier 0 deterministic sender rules. exact = full address match; domains = sender domain (and subdomains). label: category label to apply. archive: remove from INBOX + add 'Archived by Notion Agent'. queue: tier2 (adds 'Tier 2 Queue') | tier3 (adds 'Signal') | null. gate: auto-pass | auto-fail | null (null = model decides if gate matters). Seeded 2026-07-10 from the legacy Notion instructions + a one-page inbox recon; expect the learning loop to grow and correct this file. Threads whose sender matches nothing here go to the model.",
+  "exact": {
+    "barbaraluciam@gmail.com":            {"label": "Reply", "archive": false, "queue": "tier2", "gate": "auto-pass", "note": "family - Barbara McKay"},
+    "FGAvellone@protonmail.com":          {"label": "Reply", "archive": false, "queue": "tier2", "gate": "auto-pass", "note": "family - Frank Avellone"},
+    "avellone1@sbcglobal.net":            {"label": "Reply", "archive": false, "queue": "tier2", "gate": "auto-pass", "note": "family - Frank Avellone"},
+    "frankavellonelaw@gmail.com":         {"label": "Reply", "archive": false, "queue": "tier2", "gate": "auto-pass", "note": "family - Frank Avellone"},
+    "no.reply.alerts@chase.com":          {"label": "FYI", "archive": true},
+    "noreply@robinhood.com":              {"label": "FYI", "archive": true},
+    "calendar-notification@google.com":   {"label": "FYI", "archive": true},
+    "notifications-noreply@linkedin.com": {"label": "FYI", "archive": true},
+    "newsletters-noreply@linkedin.com":   {"label": "Newsletters", "archive": true, "gate": "auto-fail"},
+    "ebay@ebay.com":                      {"label": "Marketing", "archive": true},
+    "info@poshmark.com":                  {"label": "Marketing", "archive": true},
+    "hello@wefunder.com":                 {"label": "Marketing", "archive": true},
+    "cb2@mail.cb2.com":                   {"label": "Marketing", "archive": true},
+    "messages@msg.psychologytoday.com":   {"label": "Marketing", "archive": true},
+    "datadrivenvc@newsletter.datadrivenvc.io": {"label": "Newsletters", "archive": true, "queue": "tier3", "gate": "auto-pass", "note": "VC/operator signal - Springbranch + career"},
+    "info@publicpowerny.org":             {"label": "Newsletters", "archive": true, "queue": "tier3", "gate": "auto-pass", "note": "civic - Civic Engagement goal"}
+  },
+  "domains": {
+    "welcome.americanexpress.com":  {"label": "FYI", "archive": true},
+    "email.informeddelivery.usps.com": {"label": "FYI", "archive": true},
+    "accounts.homeaway.com":        {"label": "FYI", "archive": true},
+    "zoom.us":                      {"label": "FYI", "archive": true, "note": "meeting + billing notifications"},
+    "email.apple.com":              {"label": "FYI", "archive": true},
+    "id.apple.com":                 {"label": "FYI", "archive": true},
+    "deel.com":                     {"label": "FYI", "archive": true},
+    "mail.joinleland.com":          {"label": "Marketing", "archive": true},
+    "marketing.gofundme.com":       {"label": "Marketing", "archive": true},
+    "e-mails.microsoft.com":        {"label": "Marketing", "archive": true},
+    "mobilize.us":                  {"label": "Newsletters", "archive": true, "queue": "tier3", "gate": "auto-pass", "note": "civic org blasts; occasionally event-actionable"},
+    "calendar.luma-mail.com":       {"label": "FYI", "archive": true, "note": "event confirmations; model handles if subject implies action"},
+    "hire.lever.co":                {"label": "Action", "archive": false, "queue": "tier3", "gate": "auto-pass", "note": "ATS - workstream"},
+    "greenhouse.io":                {"label": "Action", "archive": false, "queue": "tier3", "gate": "auto-pass", "note": "ATS - workstream"},
+    "icims.com":                    {"label": "Action", "archive": false, "queue": "tier3", "gate": "auto-pass", "note": "ATS - workstream"},
+    "taleo.net":                    {"label": "Action", "archive": false, "queue": "tier3", "gate": "auto-pass", "note": "ATS - workstream"},
+    "jobvite.com":                  {"label": "Action", "archive": false, "queue": "tier3", "gate": "auto-pass", "note": "ATS - workstream"},
+    "smartrecruiters.com":          {"label": "Action", "archive": false, "queue": "tier3", "gate": "auto-pass", "note": "ATS - workstream"},
+    "myworkdayjobs.com":            {"label": "Action", "archive": false, "queue": "tier3", "gate": "auto-pass", "note": "ATS - workstream"}
+  }
+}
