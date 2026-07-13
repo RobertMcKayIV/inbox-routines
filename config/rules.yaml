@@ -1,0 +1,40 @@
+# Deterministic sender/pattern rules — checked BEFORE any model classification.
+# A match applies the listed labels mechanically and (if archive: true) archives.
+# Keep append-only; routines may add entries (threshold in settings.yaml) via
+# commits with message "rules: promote <sender> after N consistent runs".
+#
+# match fields: from (exact address), domain (sender domain suffix),
+#               subject_any (case-insensitive substrings). First match wins.
+
+rules:
+  # --- Family (always Reply, deep pass handles the special drafting voice) ---
+  - name: barbara-mckay
+    match: { from: barbaraluciam@gmail.com }
+    labels: [Reply, "Tier 2 Queue"]
+    flag: family
+  - name: frank-avellone
+    match:
+      from_any:
+        - FGAvellone@protonmail.com
+        - avellone1@sbcglobal.net
+        - frankavellonelaw@gmail.com
+    labels: [Reply, "Tier 2 Queue"]
+    flag: family
+
+  # --- Workstream: ATS / job application mail → FYI + Signal, archive.
+  #     Intel digest reads these for status mapping; they bypass the goals gate.
+  - name: ats-domains
+    match:
+      domain_any: [greenhouse.io, lever.co, workday.com, icims.com, taleo.net,
+                   jobvite.com, smartrecruiters.com, myworkdayjobs.com, ashbyhq.com]
+    labels: [FYI, Signal]
+    flag: workstream
+    archive: true
+
+  # --- Workstream: literary submissions → keep in inbox, queue for intel ---
+  - name: querymanager
+    match: { subject_any: [QueryManager, "full request", "partial request", manuscript] }
+    labels: [Action, Signal]
+    flag: workstream
+
+  # --- Add promoted senders below this line (append-only) ---

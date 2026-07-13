@@ -1,0 +1,46 @@
+# Operating parameters. Caps are HARD limits — a run processes at most its cap
+# and exits normally; the next scheduled run continues where labels left off.
+
+accounts:
+  primary: rjmckayiv@gmail.com
+  professional_alias: robert@springbranch.partners   # forwarded in via ForwardEmail
+  # From-address on drafts is controlled by Gmail send-as settings, not the API.
+  # Ensure Gmail is set to "Reply from the same address the message was sent to".
+
+caps:
+  triage_threads_per_run: 150        # 3 search pages of 50, headers/snippets only
+  deep_pass_threads_per_run: 10      # full thread reads; one subagent per thread
+  intel_newsletters_per_run: 15
+  intel_workstream_lookback_days: 14
+
+pacing:
+  sequential_writes: true
+  delay_between_label_calls_ms: 150
+  on_429: "back off per resumeAfter, then resume; never parallelize"
+
+priorities_cache:
+  path: context/priorities.md
+  refresh_after_days: 7
+  hard_stale_days: 21   # if cache is older than this AND Notion is unreachable, abort + notify
+
+notifications:
+  triage:
+    notify_when:
+      - "new Reply-labeled threads from real people (list sender + subject)"
+      - "cold recruiter outreach (always — dedicated section)"
+      - "anything marked as spam"
+      - "gmail filter suggestions (sender seen 3+ times, mechanically classified)"
+      - "errors, aborts, or cap hit with large remaining backlog"
+    silent_when: "run completes and none of the above occurred"
+  deep_pass:
+    notify_when: "always if >=1 thread processed: drafts ready + staged proposals"
+    silent_when: "queue was empty"
+  intel_digest:
+    notify_when: "always: digest summary + link"
+
+learning_loop:
+  # Promote repeat senders into deterministic rules; promote the heaviest into
+  # native Gmail filters (zero tokens, but must be created manually by Robert).
+  rules_promotion_threshold: 3   # same sender, same classification, within run history
+  rules_commit: allowed          # append-only additions to config/rules.yaml, committed to main
+  gmail_filter_suggestion: notification_only

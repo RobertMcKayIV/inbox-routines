@@ -1,0 +1,30 @@
+# Canonical Gmail labels — names and IDs verified against the live account 2026-07-13.
+# The Gmail MCP tools take label IDs, not names. If a lookup by ID ever fails,
+# re-run list_labels, fix this file, and commit.
+
+category:
+  Reply:        { id: Label_8246006494034532062, meaning: "Robert needs to write words" }
+  Follow Up:    { id: Label_8150903034372384094, meaning: "Robert replied, awaiting their response" }
+  Action:       { id: Label_117, meaning: "Click/decide/do — no prose needed" }
+  FYI:          { id: Label_109, meaning: "Review-only; archived when solo" }
+  Marketing:    { id: Label_114, meaning: "Promos/cold sales; always solo, always archived" }
+  Newsletters:  { id: Label_118, meaning: "Non-promotional newsletters; always solo, always archived" }
+  Springbranch: { id: Label_8279485846959165822, meaning: "Forwarded from robert@springbranch.partners" }
+
+state:
+  Triaged:      { id: Label_123, meaning: "Tier 1 complete — never re-triage" }
+  Tier 2 Queue: { id: Label_124, meaning: "Awaiting deep pass" }
+  Tier 2 Done:  { id: Label_121, meaning: "Deep pass complete" }
+  Signal:       { id: Label_120, meaning: "Gate-passed — awaiting intel digest" }
+  Tier 3 Done:  { id: Label_122, meaning: "Intel digest complete" }
+  Archived by Notion Agent: { id: Label_116, meaning: "Audit marker for agent-archived threads (name kept for continuity)" }
+
+system:
+  # Well-known IDs usable directly: INBOX, SPAM, TRASH, STARRED, UNREAD, IMPORTANT
+  archive_means: "unlabel_thread with INBOX"
+
+# Label combination rules (from the original agent instructions):
+# - Reply / Follow Up / Action may coexist on one thread.
+# - Marketing and Newsletters are always solo and always archived.
+# - Solo FYI is archived; FYI + an actionable label stays in the inbox.
+# - State labels and the audit marker may coexist with anything.
