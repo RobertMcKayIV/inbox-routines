@@ -1,0 +1,84 @@
+# Deterministic sender routing — checked before any model judgment. First match wins.
+# match: sender (exact address) or domain (matches subdomains too)
+# label: Reply | Follow Up | Action | FYI | Marketing | Newsletters
+# archive: archive after labeling (only for FYI / Marketing / Newsletters)
+# tier2: add "Tier 2 Queue"    gate: evaluate → run the priority gate (Signal on pass)
+# Seeded 2026-07-14 from inbox recon + original Notion agent instructions.
+
+rules:
+  # ── Family: always Reply, always deep-processed ─────────────────
+  - sender: barbaraluciam@gmail.com      # Barbara McKay (Mom)
+    label: Reply
+    tier2: true
+  - sender: fgavellone@protonmail.com    # Frank Avellone
+    label: Reply
+    tier2: true
+  - sender: avellone1@sbcglobal.net      # Frank Avellone
+    label: Reply
+    tier2: true
+  - sender: frankavellonelaw@gmail.com   # Frank Avellone
+    label: Reply
+    tier2: true
+
+  # ── Automated notifications / receipts → FYI, archive ──────────
+  - sender: orders@instacart.com
+    label: FYI
+    archive: true
+  - sender: noreply@robinhood.com
+    label: FYI
+    archive: true
+  - domain: notify.wellsfargo.com        # account alerts; searchable after archive
+    label: FYI
+    archive: true
+  - domain: slack.com                    # no-reply notification senders
+    label: FYI
+    archive: true
+  - sender: notifications-noreply@linkedin.com
+    label: FYI
+    archive: true
+  - domain: info.tidal.com
+    label: FYI
+    archive: true
+  - domain: account.etsy.com
+    label: FYI
+    archive: true
+  - sender: notify@updates.notion.so
+    label: FYI
+    archive: true
+  - sender: no_reply@email.apple.com
+    label: FYI
+    archive: true
+  - sender: CRM_autoresponses@dot.nyc.gov
+    label: FYI
+    archive: true
+  - domain: members.ebay.com             # seller/watcher notifications
+    label: FYI
+    archive: true
+
+  # ── Marketing → archive ─────────────────────────────────────────
+  - sender: ebay@ebay.com                # promotional stream (distinct from members.ebay.com)
+    label: Marketing
+    archive: true
+  - domain: mail.joinleland.com
+    label: Marketing
+    archive: true
+  - sender: hello@wefunder.com
+    label: Marketing
+    archive: true
+  - sender: no-reply@research.amtrak.com # survey/promo
+    label: Marketing
+    archive: true
+
+  # ── Newsletters → gate for Signal, then archive ─────────────────
+  - sender: founders@sacra.com
+    label: Newsletters
+    gate: evaluate
+    archive: true
+  - domain: newsletter.datadrivenvc.io
+    label: Newsletters
+    gate: evaluate
+    archive: true
+  - sender: queens@socialists.nyc        # civic — gate usually passes
+    label: Newsletters
+    gate: evaluate
+    archive: true
