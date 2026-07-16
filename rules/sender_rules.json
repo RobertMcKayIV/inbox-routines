@@ -1,0 +1,54 @@
+{
+  "_readme": "Deterministic sender rules consulted by Tier 1 before any model classification. A match decides the disposition immediately (family rules are never overridden; bulk rules may be upgraded only when the subject clearly signals fraud/action/a real human). Scheduled runs must NOT edit this file — they suggest additions in run reports; Robert or an interactive session commits them. Matching is case-insensitive; 'domains' match the sender address suffix.",
+  "version": "2026-07-16",
+  "family_always_reply": [
+    "barbaraluciam@gmail.com",
+    "fgavellone@protonmail.com",
+    "avellone1@sbcglobal.net",
+    "frankavellonelaw@gmail.com"
+  ],
+  "ats_domains_workstream": [
+    "greenhouse.io",
+    "lever.co",
+    "workday.com",
+    "icims.com",
+    "taleo.net",
+    "jobvite.com",
+    "smartrecruiters.com",
+    "myworkdayjobs.com"
+  ],
+  "newsletter_senders": [
+    "datadrivenvc@newsletter.datadrivenvc.io",
+    "news@news.renewables.org",
+    "noreply@greenjuice.wtf"
+  ],
+  "fyi_archive_senders": [
+    "uspsinformeddelivery@email.informeddelivery.usps.com",
+    "calendar-notification@google.com",
+    "no.reply.alerts@chase.com",
+    "venmo@venmo.com",
+    "no-reply@email.empower.com",
+    "servicing@emails.synchrony.com",
+    "notification@slack.com",
+    "no-reply@email.slackhq.com",
+    "donotreply@upwork.com",
+    "jobalerts-noreply@linkedin.com",
+    "noreply@service.paypal.com",
+    "service@paypal.com"
+  ],
+  "marketing_senders": [
+    "noreply@rockstargames.com",
+    "info@m.techstars.com",
+    "team@shopbeni.com",
+    "customercare.na@boody.com",
+    "info@mail.joinleland.com",
+    "survey@customerfeedback.wellsfargo.com"
+  ],
+  "marketing_domains": [
+    "marketing.speechify.com"
+  ],
+  "never_auto_archive_senders": [
+    "notifications@stripe.com"
+  ],
+  "_never_auto_archive_note": "Stripe notifications hit the Springbranch business account — classify with judgment, they may be Action."
+}
