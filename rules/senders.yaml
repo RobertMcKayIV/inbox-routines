@@ -1,0 +1,116 @@
+# Deterministic sender rules — Tier 1 consults this BEFORE any model classification.
+# A match is applied verbatim, no reasoning. First matching rule wins; more-specific
+# patterns before wildcards. Patterns match the sender address (lowercased).
+#
+# Schema per rule:
+#   match:   address or *@domain glob
+#   label:   Reply | Follow Up | Action | FYI | Marketing | Newsletters
+#   gate:    skip (default — no gate check) | check (run the hard gate; pass → queue label)
+#   queue:   tier2 | signal   (only applied when gate passes, or unconditionally if gate: skip)
+#   archive: true | false     (default: per label rules in CLAUDE.md)
+#   note:    why this rule exists
+#
+# Learning loop: Tier 1 appends rules for senders seen 3+ times with a consistent
+# classification. Keep this file sorted by section. Senders seen 5+ times belong in a
+# native Gmail filter instead — surface those in the run report.
+
+rules:
+  # ── Family: always Reply + Tier 2, never archive ──────────────────────────
+  - match: "barbaraluciam@gmail.com"
+    label: Reply
+    queue: tier2
+    note: Barbara McKay (family — special draft handling in Tier 2)
+  - match: "fgavellone@protonmail.com"
+    label: Reply
+    queue: tier2
+    note: Frank Avellone (family)
+  - match: "avellone1@sbcglobal.net"
+    label: Reply
+    queue: tier2
+    note: Frank Avellone (family)
+  - match: "frankavellonelaw@gmail.com"
+    label: Reply
+    queue: tier2
+    note: Frank Avellone (family)
+
+  # ── Event spray: newsletters, gate-checked (climate events often pass) ────
+  - match: "*@calendar.luma-mail.com"
+    label: Newsletters
+    gate: check
+    queue: signal
+    archive: true
+    note: Luma event announcements — high volume; strong native-filter candidate
+  - match: "*@user.luma-mail.com"
+    label: Newsletters
+    gate: check
+    queue: signal
+    archive: true
+
+  # ── Known newsletters (gate-checked) ──────────────────────────────────────
+  - match: "datadrivenvc@newsletter.datadrivenvc.io"
+    label: Newsletters
+    gate: check
+    queue: signal
+    archive: true
+  - match: "newsletter@sosv.com"
+    label: Newsletters
+    gate: check
+    queue: signal
+    archive: true
+  - match: "newsletters-noreply@linkedin.com"
+    label: Newsletters
+    archive: true
+    note: LinkedIn digest — rarely actionable, gate skipped
+
+  # ── Political fundraising / promos: Marketing, archive ────────────────────
+  - match: "*@shared1.ccsend.com"
+    label: Marketing
+    archive: true
+    note: Constant Contact political fundraising blasts
+  - match: "info@darializaforcongress.com"
+    label: Marketing
+    archive: true
+  - match: "hello@wefunder.com"
+    label: Marketing
+    archive: true
+  - match: "help@kingscrowd.com"
+    label: Marketing
+    archive: true
+
+  # ── Receipts / automated notices: FYI, archive ────────────────────────────
+  - match: "*@service.paypal.com"
+    label: FYI
+    archive: true
+  - match: "service@paypal.com"
+    label: FYI
+    archive: true
+  - match: "*@email.informeddelivery.usps.com"
+    label: FYI
+    archive: true
+  - match: "jobs-noreply@linkedin.com"
+    label: FYI
+    archive: true
+    note: job alert spray — Tier 3 workstream searches cover real ATS traffic
+  - match: "calendar-notification@google.com"
+    label: FYI
+    archive: true
+  - match: "*@emails.synchrony.com"
+    label: FYI
+    archive: true
+
+  # ── ATS / workstream: FYI + archive; Tier 3's 14-day searches pick them up ─
+  - match: "notification@jobvite.com"
+    label: FYI
+    archive: true
+  - match: "*@myworkday.com"
+    label: FYI
+    archive: true
+  - match: "*@myworkdayjobs.com"
+    label: FYI
+    archive: true
+  - match: "*@greenhouse.io"
+    label: FYI
+    archive: true
+  - match: "*@lever.co"
+    label: FYI
+    archive: true
