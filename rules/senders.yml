@@ -1,0 +1,73 @@
+# Deterministic sender rules — applied BEFORE any model judgment in Tier 1.
+# A thread whose sender matches a rule gets exactly that treatment; no reasoning
+# needed. Only unmatched senders require classification judgment. This file is
+# the token-reduction layer: every recurring sender promoted here makes future
+# runs cheaper. Senders seen 3+ times per run should be suggested for promotion
+# (and the heaviest hitters suggested as real Gmail filters, which cost zero).
+#
+# match: substring match on the sender address (lowercased).
+# label: category label from rules/labels.yml.
+# archive: true = also apply "Archived by Notion Agent" and remove INBOX.
+# queue: tier2 = add "Tier 2 Queue"; signal = add "Signal" (Tier 3).
+# gate: live = category is fixed but the Signal/archive decision still goes
+#       through the Life Goals gate at runtime.
+
+family:   # ALWAYS keep in inbox, Reply + Tier 2 Queue. Never archive, never Marketing.
+  - match: barbaraluciam@gmail.com        # Barbara McKay
+    label: Reply
+    queue: tier2
+  - match: fgavellone@protonmail.com      # Frank Avellone
+    label: Reply
+    queue: tier2
+  - match: avellone1@sbcglobal.net
+    label: Reply
+    queue: tier2
+  - match: frankavellonelaw@gmail.com
+    label: Reply
+    queue: tier2
+
+receipts_and_alerts:   # FYI, archive immediately
+  - {match: noreply@actblue.com,                        label: FYI, archive: true}   # donation receipts
+  - {match: noreply@justride.com,                       label: FYI, archive: true}   # MTA tickets
+  - {match: no.reply.alerts@chase.com,                  label: FYI, archive: true}
+  - {match: uspsinformeddelivery@,                      label: FYI, archive: true}
+  - {match: calendar-notification@google.com,           label: FYI, archive: true}
+  - {match: security-noreply@linkedin.com,              label: FYI, archive: true}
+  - {match: jobalerts-noreply@linkedin.com,             label: FYI, archive: true}   # job alert digests are noise; real ATS mail handled below
+  - {match: no-reply@indeed.com,                        label: FYI, archive: true}
+  - {match: donotreply@upwork.com,                      label: FYI, archive: true}
+  - {match: no-reply@wixsiteautomations.com,            label: FYI, archive: true}   # springbranch.partners site form pings — check subject first; a real lead is Reply
+
+ats:   # Applicant tracking systems. Category depends on subject:
+  # subject contains interview / next steps / moving forward / offer -> Action + Tier 2 Queue, KEEP in inbox
+  # otherwise (received/thank you for applying acks, rejections)      -> FYI, archive: true
+  # Tier 3 finds these by search regardless of label, so archiving loses nothing.
+  - {match: greenhouse-mail.io, label: conditional}
+  - {match: greenhouse.io,      label: conditional}
+  - {match: lever.co,           label: conditional}
+  - {match: myworkday.com,      label: conditional}
+  - {match: myworkdayjobs.com,  label: conditional}
+  - {match: icims.com,          label: conditional}
+  - {match: smartrecruiters.com,label: conditional}
+  - {match: jobvite.com,        label: conditional}
+
+marketing:   # Marketing, archive immediately, gate never applies
+  - {match: reservations@resy.com,      label: Marketing, archive: true}
+  - {match: info@mail.joinleland.com,   label: Marketing, archive: true}
+  - {match: help@kingscrowd.com,        label: Marketing, archive: true}
+  - {match: hello@arena.run,            label: Marketing, archive: true}
+  - {match: ccsend.com,                 label: Marketing, archive: true}   # Constant Contact bulk (political fundraising etc.)
+  - {match: hello@wefunder.com,         label: Marketing, archive: true}
+  - {match: info@m.techstars.com,       label: Marketing, archive: true}
+  - {match: account@info.tidal.com,     label: Marketing, archive: true}
+  - {match: amtrak@e-mail.amtrak.com,   label: Marketing, archive: true}
+
+newsletters_signal:   # Known-good sources that map to an Active goal: Newsletters + Signal, archive
+  - {match: secretcfo@mail.beehiiv.com,             label: Newsletters, queue: signal, archive: true}  # Build Springbranch Partners
+  - {match: datadrivenvc@newsletter.datadrivenvc.io, label: Newsletters, queue: signal, archive: true}  # Build Springbranch Partners
+  - {match: hello@tech-week.com,                    label: Newsletters, queue: signal, archive: true}  # Build Springbranch Partners
+
+newsletters_gated:   # Recognized newsletters; run the live Life Goals gate to decide Signal vs plain archive
+  - {match: socialists.nyc,               label: Newsletters, gate: live, archive: true}  # civic — currently no Active civic goal
+  - {match: newsletter@centerforfiction.org, label: Newsletters, gate: live, archive: true}  # literary — maps to Write and Publish Novels
+  - {match: news@tenement.org,            label: Newsletters, gate: live, archive: true}  # culture — Enjoy Nature & Culture (Maintenance: soft gate)
