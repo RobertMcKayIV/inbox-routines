@@ -1,0 +1,42 @@
+# Deterministic sender rules — checked before any model judgment.
+# Exact sender address or domain match => apply the listed disposition without
+# further reasoning. Tier 1 appends new entries (via commit) when a sender has
+# been classified identically 3+ times. Entries here are also standing
+# candidates for native Gmail filters (zero-token wins) — see README.
+#
+# dispositions: marketing | newsletter | fyi | family | never_auto  (never_auto =
+# always needs model judgment; listed to prevent accidental rule creation)
+
+domains:
+  luma-mail.com: fyi            # Luma calendar event blasts
+  calendar.luma-mail.com: fyi
+  user.luma-mail.com: fyi
+  actblue.com: marketing        # fundraising asks
+  ccsend.com: marketing         # Constant Contact campaign infra
+  e.abdulformichigan.com: marketing
+  members.ebay.com: marketing
+  e-mail.amtrak.com: marketing
+  newsletter.mobilize.us: newsletter
+  newsletter.datadrivenvc.io: newsletter
+  email.slackhq.com: fyi
+  mail.granola.ai: fyi
+  mail.airtable.com: fyi
+  mail.anthropic.com: fyi       # invoices/receipts
+  email.claude.com: fyi
+  mail.schwab.com: fyi
+  robinhood.com: fyi
+  experience.chase.com: fyi
+  upwork.com: fyi
+  indeed.com: fyi
+  ashbyhq.com: never_auto       # ATS — may be workstream (job application status)
+  linkedin.com: never_auto      # mix of newsletters, security alerts, real InMail
+
+addresses:
+  calendar-notification@google.com: fyi
+  newsletters-noreply@linkedin.com: newsletter
+  security-noreply@linkedin.com: fyi
+  barbaraluciam@gmail.com: family
+  FGAvellone@protonmail.com: family
+  avellone1@sbcglobal.net: family
+  frankavellonelaw@gmail.com: family
+  mlounsberry@condomanagements.com: never_auto   # property manager — often Action
