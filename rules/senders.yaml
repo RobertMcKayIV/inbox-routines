@@ -1,0 +1,65 @@
+# Deterministic sender rules — checked BEFORE any model classification.
+# A match here means: apply the label(s), apply the archive disposition,
+# skip snippet reasoning entirely. Unknown senders fall through to the
+# Tier 1 decision tree.
+#
+# dispositions:
+#   archive        — label + "Archived by Notion Agent" + remove from inbox
+#   inbox          — label, leave in inbox
+#   gate-archive   — Newsletters only: run Life Goals hard gate on
+#                    subject/sender; queue for intel if it passes, then archive
+#
+# Maintenance loop: the triage routine appends nominations (sender seen >=3x,
+# uniform type) to the "proposed" section below and mentions them in the
+# digest. Robert promotes them to "rules" by editing this file — or better,
+# creates a native Gmail filter and deletes the entry.
+
+rules:
+  # --- Newsletters (gate-checked, then archived) ---
+  - match: { from_domain: heatmap.news }
+    label: Newsletters
+    disposition: gate-archive
+  # --- Marketing (archive immediately, no gate) ---
+  - match: { from_domain: mail.airtable.com }
+    label: Marketing
+    disposition: archive
+  # --- Action-adjacent notifications that stay in inbox ---
+  - match: { from: no-reply@wixsiteautomations.com }
+    label: Action
+    disposition: inbox
+    note: >
+      Springbranch booking notifications. Delivered TWICE (direct + forward):
+      collapse duplicates, one classification per booking. High value —
+      new client bookings feed contact enrichment in Tier 2.
+    tier2: true
+
+# Family senders — always Reply, always Tier 2 Queue, never Touchpoint-logged.
+family:
+  - name: Barbara McKay
+    emails: [barbaraluciam@gmail.com]
+  - name: Frank Avellone
+    emails:
+      - FGAvellone@protonmail.com
+      - avellone1@sbcglobal.net
+      - frankavellonelaw@gmail.com
+
+# Workstream matchers (intel routine) — pass automatically, no goals gate.
+workstream:
+  ats_domains:
+    - greenhouse.io
+    - lever.co
+    - workday.com
+    - myworkdayjobs.com
+    - icims.com
+    - taleo.net
+    - jobvite.com
+    - smartrecruiters.com
+  literary_subject_terms:
+    - query
+    - submission
+    - manuscript
+    - "full request"
+    - "partial request"
+    - QueryManager
+
+proposed: []  # routine appends nominations here in its digest; do not auto-promote
