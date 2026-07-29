@@ -1,0 +1,41 @@
+{
+  "_comment": "Deterministic sender classification for scripts/classify.py. Keys are exact sender addresses or @domain suffixes (matched case-insensitively against the From address). label: category to apply; archive: also archive + 'Archived by Notion Agent'. Grown by the triage learning loop — bulk senders only, NEVER add a human correspondent here.",
+  "never_auto": [
+    "barbaraluciam@gmail.com",
+    "fgavellone@protonmail.com",
+    "avellone1@sbcglobal.net",
+    "frankavellonelaw@gmail.com",
+    "robertjamesm3@gmail.com",
+    "will.wilder.mckay@gmail.com"
+  ],
+  "senders": {
+    "venmo@venmo.com": { "label": "FYI", "archive": true },
+    "googleplay-noreply@google.com": { "label": "FYI", "archive": true },
+    "noreply-accounts@google.com": { "label": "FYI", "archive": true },
+    "calendar-notification@google.com": { "label": "FYI", "archive": true },
+    "uspsinformeddelivery@email.informeddelivery.usps.com": { "label": "FYI", "archive": true },
+    "no-reply@acn.amtrak.com": { "label": "FYI", "archive": true },
+    "citicards@info6.citi.com": { "label": "FYI", "archive": true },
+    "firsttech@express.sea1.medallia.com": { "label": "Marketing", "archive": true },
+    "donotreply@upwork.com": { "label": "FYI", "archive": true },
+    "jobalerts-noreply@linkedin.com": { "label": "FYI", "archive": true },
+    "jobs-noreply@linkedin.com": { "label": "FYI", "archive": true },
+    "newsletters-noreply@linkedin.com": { "label": "Newsletters", "archive": true },
+    "support@hensonshaving.com": { "label": "Marketing", "archive": true },
+    "hello@genius.com": { "label": "Marketing", "archive": true },
+    "support@hushaffair.com": { "label": "Marketing", "archive": true },
+    "info@mail.joinleland.com": { "label": "Marketing", "archive": true },
+    "newsletter@centerforfiction.org": { "label": "Newsletters", "archive": true },
+    "@e.abdulformichigan.com": { "label": "Marketing", "archive": true },
+    "@e.zohranfornyc.com": { "label": "Marketing", "archive": true },
+    "@shared1.ccsend.com": { "label": "Marketing", "archive": true },
+    "@socialists.nyc": { "label": "Newsletters", "archive": true },
+    "@calendar.luma-mail.com": { "label": "FYI", "archive": true },
+    "@mail.granola.ai": { "label": "FYI", "archive": true }
+  },
+  "workstream_domains": [
+    "greenhouse.io", "lever.co", "hire.lever.co", "workday.com",
+    "myworkdayjobs.com", "icims.com", "taleo.net", "jobvite.com",
+    "smartrecruiters.com", "applytojob.com", "candidates.workablemail.com"
+  ]
+}

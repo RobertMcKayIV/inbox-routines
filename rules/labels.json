@@ -1,0 +1,16 @@
+{
+  "_comment": "Gmail label name -> ID map for rjmckayiv@gmail.com. search_threads label: queries need IDs, not names. Verify with list_labels if a label call errors; update here if IDs drift.",
+  "Reply": "Label_8246006494034532062",
+  "Follow Up": "Label_8150903034372384094",
+  "Action": "Label_117",
+  "FYI": "Label_109",
+  "Marketing": "Label_114",
+  "Newsletters": "Label_118",
+  "Springbranch": "Label_8279485846959165822",
+  "Archived by Notion Agent": "Label_116",
+  "Triaged": "Label_123",
+  "Tier 2 Queue": "Label_124",
+  "Tier 2 Done": "Label_121",
+  "Tier 3 Done": "Label_122",
+  "Signal": "Label_120"
+}
