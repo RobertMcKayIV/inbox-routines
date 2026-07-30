@@ -1,0 +1,59 @@
+{
+  "account": "rjmckayiv@gmail.com",
+  "send_as_alias": "robert@springbranch.partners",
+  "alias_rule": "If a thread carries the Springbranch label OR any To/Cc/Delivered-To header contains @springbranch.partners, drafts reply from the alias. If the draft tool cannot set the From address, prepend '[SEND FROM springbranch alias]' to the draft body's first line so Robert catches it at review.",
+  "labels": {
+    "Reply": "Label_8246006494034532062",
+    "Follow Up": "Label_8150903034372384094",
+    "Action": "Label_117",
+    "FYI": "Label_109",
+    "Marketing": "Label_114",
+    "Newsletters": "Label_118",
+    "Springbranch": "Label_8279485846959165822",
+    "Archived by Notion Agent": "Label_116",
+    "Tier 2 Queue": "Label_124",
+    "Tier 2 Done": "Label_121",
+    "Tier 3 Done": "Label_122"
+  },
+  "vestigial_labels_do_not_use": {
+    "Triaged": "Label_123",
+    "Signal": "Label_120",
+    "Notes": "Label_119"
+  },
+  "caps": {
+    "tier1_max_threads_per_run": 60,
+    "tier1_backlog_alert_threshold": 150,
+    "tier2_max_threads_per_run": 15,
+    "tier3_max_newsletters_per_run": 12,
+    "backlog_chunk_per_run": 75,
+    "gmail_mutation_spacing_ms": 200,
+    "stale_reply_age_days": 7
+  },
+  "family_senders": {
+    "Barbara McKay": ["barbaraluciam@gmail.com"],
+    "Frank Avellone": ["fgavellone@protonmail.com", "avellone1@sbcglobal.net", "frankavellonelaw@gmail.com"]
+  },
+  "ats_domains": [
+    "greenhouse.io", "lever.co", "workday.com", "icims.com", "taleo.net",
+    "jobvite.com", "smartrecruiters.com", "myworkdayjobs.com", "ashbyhq.com"
+  ],
+  "workstream_queries": {
+    "literary": "(subject:query OR subject:submission OR subject:manuscript OR subject:\"full request\" OR subject:\"partial request\" OR subject:QueryManager) newer_than:14d",
+    "job_applications": "(subject:application OR subject:candidacy OR subject:\"your application\" OR subject:\"moving forward\" OR subject:\"next steps\" OR subject:interview OR subject:position) newer_than:14d"
+  },
+  "notion_data_sources": {
+    "life_goals": "collection://35f01712-9793-80d9-a30a-000b32d3c152",
+    "people": "collection://d0fba696-df81-4ae9-b43d-ed2bc674edbf",
+    "organizations": "collection://37743ee8-aebd-499f-9cd2-c36cb3b8c134",
+    "touchpoints": "collection://9ca6df13-01dc-4e96-857e-626c077fd8d8",
+    "literary_agents": "collection://734bb170-b247-48c0-9196-90432af742e9",
+    "job_applications": "collection://38fe6a14-1e05-4f43-a1ed-9679118ef9f6"
+  },
+  "notification_policy": {
+    "tier1": "Notify only if: new Reply/Action items, stale Reply threads listed, rules auto-promoted, filter suggestions, backlog alert, or run failure. Silent if the run only archived bulk mail.",
+    "tier2": "Always notify (drafts and approvals are the product). Lead with draft count and highest-priority thread.",
+    "tier3": "Always notify. Lead with flagged workstream events (full requests, interviews, offers) before newsletter signal.",
+    "backlog": "Notify per run with progress (processed/remaining) and anything reply-worthy surfaced.",
+    "all": "Any aborted run notifies with the reason."
+  }
+}

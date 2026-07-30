@@ -1,0 +1,4 @@
+{
+  "_doc": "Advisory metadata for threads carrying the 'Tier 2 Queue' Gmail label: threadId → {goal, reason, queued_at, queued_by}. The label is the source of truth for queue membership; this file only records WHY a thread passed the Life Goals gate. If an entry is missing for a queued thread, Tier 2 re-evaluates the gate itself. Remove entries when the label is removed.",
+  "threads": {}
+}

@@ -1,0 +1,4 @@
+{
+  "_doc": "Sender → {count, dispositions: {label: n}, last_seen}. Maintained by Tier 1 and backlog runs. When a sender reaches count >= 3 with a single consistent passive disposition and is not excluded by rules.json never_rule, promote to config/rules.json with source 'auto' and report the promotion in the run notification. Prune entries older than 90 days at month boundaries.",
+  "senders": {}
+}

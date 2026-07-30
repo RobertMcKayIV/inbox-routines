@@ -1,0 +1,22 @@
+{
+  "tier1": {
+    "last_run_cursor": "2026-07-30T00:00:00Z",
+    "run_status": "never_run",
+    "last_run_completed": null,
+    "note": "Cursor initialized at migration. First scheduled run processes from here forward; everything older belongs to backlog-burndown."
+  },
+  "tier2": {
+    "last_run_completed": null,
+    "run_status": "never_run"
+  },
+  "tier3": {
+    "last_run_completed": null,
+    "run_status": "never_run"
+  },
+  "backlog": {
+    "status": "not_started",
+    "cursor_before": "2026-07-30T00:00:00Z",
+    "unread_threads_remaining_estimate": 805,
+    "note": "Burndown works backward from cursor_before, oldest-last: each run takes the newest unprocessed slice. Update estimate each run."
+  }
+}

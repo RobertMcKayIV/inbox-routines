@@ -1,0 +1,4 @@
+{
+  "_doc": "Staged Notion writes awaiting Robert's review. Appended by Tier 2 and Tier 3; consumed interactively by routines/approvals.md. Each item: {id, staged_at, staged_by, type, payload, evidence}. Types: new_person, new_organization, fuzzy_match_confirm, literary_status_update, job_status_update, field_update. Never write these to Notion from a scheduled run.",
+  "items": []
+}

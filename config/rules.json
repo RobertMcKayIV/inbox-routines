@@ -1,0 +1,23 @@
+{
+  "_doc": "Deterministic sender→disposition rules, applied BEFORE any LLM judgment. Match order: exact 'sender' match first, then 'domain' suffix match. Dispositions: label to apply + archive flag. Rules may only carry passive dispositions (FYI, Marketing, Newsletters — never Reply/Action): anything needing judgment must fall through to classification. 'source' is 'seed' (human/migration) or 'auto' (promoted by Tier 1 after >=3 consistent occurrences; reversible — delete the line to demote). Family senders are matched in settings.json, not here, and always outrank these rules.",
+  "senders": {
+    "uspsinformeddelivery@email.informeddelivery.usps.com": { "label": "FYI", "archive": true, "source": "seed" },
+    "googlepayments-noreply@google.com": { "label": "FYI", "archive": true, "source": "seed" },
+    "no-reply@account.etsy.com": { "label": "FYI", "archive": true, "source": "seed" },
+    "hello@flaviar.com": { "label": "Marketing", "archive": true, "source": "seed" },
+    "team@shopbeni.com": { "label": "Marketing", "archive": true, "source": "seed" },
+    "support@messages.gofundme.com": { "label": "Marketing", "archive": true, "source": "seed" },
+    "datadrivenvc@newsletter.datadrivenvc.io": { "label": "Newsletters", "archive": true, "source": "seed" }
+  },
+  "domains": {
+    "e.abdulformichigan.com": { "label": "Marketing", "archive": true, "source": "seed", "note": "political fundraising" },
+    "e.zohranfornyc.com": { "label": "Marketing", "archive": true, "source": "seed", "note": "political fundraising" },
+    "ccsend.com": { "label": "Marketing", "archive": true, "source": "seed", "note": "Constant Contact bulk" },
+    "informeddelivery.usps.com": { "label": "FYI", "archive": true, "source": "seed" }
+  },
+  "never_rule": {
+    "_doc": "Senders/domains that must ALWAYS go through LLM classification even if stats suggest promotion.",
+    "domains": ["springbranch.partners", "gmail.com", "protonmail.com", "sbcglobal.net"],
+    "reason": "Real humans and forwarded professional mail hide behind these."
+  }
+}
