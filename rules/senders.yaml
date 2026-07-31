@@ -1,0 +1,47 @@
+# Deterministic sender rules — Tier 1 checks these BEFORE any model judgment.
+# Match against the sender address (substring match on domain or full address).
+# Only automated/bulk senders belong here — never real people.
+#
+# Routines may append confirmed bulk senders here (see Tier 1 step 6) and push the
+# change; humans can edit freely. When a rule and model judgment would disagree,
+# the rule wins — fix the rule, not the run.
+
+# → label FYI, archive immediately
+fyi_archive:
+  - firsttechfed.com                      # bank deposit/card alerts
+  - notify.wellsfargo.com
+  - welcome.americanexpress.com
+  - member.americanexpress.com
+  - email.informeddelivery.usps.com
+  - calendar-notification@google.com
+  - notifications-noreply@linkedin.com    # invites/social pings (NOT newsletters-noreply)
+  - care.bondvet.com
+  - email.etsy.com
+  - account.etsy.com
+  - notifications@stripe.com
+  - no-reply@zoom.us                      # join/registration notices
+  - no-reply@ashbyhq.com                  # scheduling notices; ATS status mail is handled by Tier 3 queries
+
+# → label Marketing, archive immediately
+marketing_archive:
+  - mail.airtable.com
+  - flaviar.com
+  - mail.joinleland.com
+
+# → label Newsletters, run the gate; gate-pass → also label Signal; archive either way
+newsletters:
+  - founders@sacra.com
+  - newsletters-noreply@linkedin.com
+  - powerhouse-ventures.co                # climate VC — expect gate-pass (Advance Climate Career)
+
+# → label Reply + Tier 2 Queue, keep in inbox, skip the gate (always passes)
+reply_family:
+  - barbaraluciam@gmail.com
+  - fgavellone@protonmail.com
+  - avellone1@sbcglobal.net
+  - frankavellonelaw@gmail.com
+
+# Never classify deterministically — always use judgment (real people, ambiguous):
+# (this list is documentation, not rules)
+#   - political campaign bulk (zohranfornyc, abdulformichigan, ccsend) — Robert hasn't
+#     decided whether these are Marketing or keep-worthy; surface as filter suggestions.
