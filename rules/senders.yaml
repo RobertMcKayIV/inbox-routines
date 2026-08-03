@@ -1,0 +1,48 @@
+# Deterministic sender rules — evaluated top-down, first match wins.
+# Categories: reply_family | reply | follow_up | action | newsletter | marketing | fyi | spam
+#   reply_family → Reply + Tier 2 Queue + family voice in Desk
+#   newsletter   → Newsletters; Tier 1 still runs the Life Goals gate (archive vs Tier 2 Queue)
+#   marketing / fyi → labeled + archived without model judgment
+# Match fields (any listed value matches):
+#   from_email (exact, case-insensitive) | from_domain (suffix match on sender domain)
+#   from_regex | subject_regex (Python re, case-insensitive, searched)
+# Grow this file over time: every sender the Desk digest flags 3+ times should end up
+# here — or better, in a native Gmail filter (see README).
+
+rules:
+  - id: family-barbara
+    match: { from_email: [barbaraluciam@gmail.com] }
+    category: reply_family
+
+  - id: family-frank
+    match: { from_email: [FGAvellone@protonmail.com, avellone1@sbcglobal.net, frankavellonelaw@gmail.com] }
+    category: reply_family
+
+  # ATS mail that clearly needs Robert (interview/offer) stays actionable...
+  - id: ats-actionable
+    match:
+      from_domain: [greenhouse.io, lever.co, workday.com, icims.com, taleo.net, jobvite.com, smartrecruiters.com, myworkdayjobs.com]
+      subject_regex: ['interview', 'next (round|steps)', 'schedule', 'offer', 'moving forward']
+    require_all: true
+    category: reply
+
+  # ...everything else from ATS domains (acks, rejections) is FYI; Tier 3 mines it weekly.
+  - id: ats-fyi
+    match:
+      from_domain: [greenhouse.io, lever.co, workday.com, icims.com, taleo.net, jobvite.com, smartrecruiters.com, myworkdayjobs.com]
+    category: fyi
+
+  - id: newsletter-platforms
+    match:
+      from_domain: [substack.com, mail.beehiiv.com, beehiiv.com, buttondown.email, ghost.io, every.to]
+    category: newsletter
+
+  - id: obvious-promo-mailboxes
+    match:
+      from_regex: ['^(deals|offers|promo|promotions|marketing|sales)@']
+    category: marketing
+
+  - id: automated-noreply
+    match:
+      from_regex: ['^(no-?reply|donotreply|notifications?|alerts?|receipts?|billing|statements?)@']
+    category: fyi

@@ -1,0 +1,24 @@
+# Canonical Gmail label map for rjmckayiv@gmail.com.
+# Gmail search (`label:`) and label/unlabel tools take IDs, not names.
+# Verified against list_labels on 2026-08-03. If a label is missing at runtime,
+# re-run list_labels and update this file; create_label only if truly absent.
+
+categories:
+  reply:        { name: "Reply",        id: "Label_8246006494034532062" }
+  follow_up:    { name: "Follow Up",    id: "Label_8150903034372384094" }
+  action:       { name: "Action",       id: "Label_117" }
+  fyi:          { name: "FYI",          id: "Label_109" }
+  marketing:    { name: "Marketing",    id: "Label_114" }
+  newsletters:  { name: "Newsletters",  id: "Label_118" }
+  springbranch: { name: "Springbranch", id: "Label_8279485846959165822" }
+
+state:
+  triaged:      { name: "Triaged",                 id: "Label_123" }  # Tier 1 has seen this thread
+  tier2_queue:  { name: "Tier 2 Queue",            id: "Label_124" }  # gate-passed handoff to Desk
+  tier2_done:   { name: "Tier 2 Done",             id: "Label_121" }
+  tier3_done:   { name: "Tier 3 Done",             id: "Label_122" }
+  archived_marker: { name: "Archived by Notion Agent", id: "Label_116" }  # audit marker, legacy name kept
+
+system:
+  inbox: INBOX          # archive = unlabel_thread INBOX
+  important: IMPORTANT  # applied to recruiter outreach

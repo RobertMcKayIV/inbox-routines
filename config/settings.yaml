@@ -1,0 +1,45 @@
+# Tunables for the email routines. Edit freely; routines re-read every run.
+
+account:
+  primary: rjmckayiv@gmail.com
+  alias: robert@springbranch.partners   # forwarded in via ForwardEmail; see DESIGN.md alias caveat
+
+family:
+  # Sender → always Reply + Tier 2 Queue, special drafting voice (see tier2-desk.md)
+  barbara_mckay: [barbaraluciam@gmail.com]
+  frank_avellone: [FGAvellone@protonmail.com, avellone1@sbcglobal.net, frankavellonelaw@gmail.com]
+
+tier1:
+  queue_query: 'in:inbox -label:Label_123'   # -label:Triaged; the whole steady-state contract
+  recency_guard: newer_than:30d              # keeps first runs off the deep backlog; drop after Phase A cleanup
+  max_threads_per_run: 60
+  page_size: 25
+  label_batch_size: 5                        # threads per burst of label calls, then brief pause
+  subagent_chunking: 25                      # if queue > 30, classify in chunks via haiku subagents
+  notify_when:                               # otherwise finish silently
+    - family_thread_found
+    - recruiter_outreach_found
+    - reply_count_at_least: 3
+    - run_failed_or_aborted
+
+tier2:
+  max_full_reads_per_run: 15
+  stale_reply_days: 7
+  filter_suggestion_threshold: 3             # sender seen N+ times archived → suggest native filter / rules entry
+  touchpoints_auto_log: true                 # exact People matches only; never family
+
+tier3:
+  newsletter_lookback: 7d
+  workstream_lookback: 14d
+  write_digest_to_notion: true               # append to the "Email Intel Digests" page (create private page on first run)
+  workstream_queries:
+    literary: '(subject:query OR subject:submission OR subject:manuscript OR subject:"full request" OR subject:"partial request" OR subject:QueryManager)'
+    ats: 'from:(greenhouse.io OR lever.co OR workday.com OR icims.com OR taleo.net OR jobvite.com OR smartrecruiters.com OR myworkdayjobs.com)'
+
+notion:
+  life_goals_ds: "collection://35f01712-9793-80d9-a30a-000b32d3c152"
+  people_ds: "collection://d0fba696-df81-4ae9-b43d-ed2bc674edbf"
+  organizations_ds: "collection://37743ee8-aebd-499f-9cd2-c36cb3b8c134"
+  touchpoints_ds: "collection://9ca6df13-01dc-4e96-857e-626c077fd8d8"
+  literary_agents_ds: "collection://734bb170-b247-48c0-9196-90432af742e9"
+  job_applications_ds: "collection://38fe6a14-1e05-4f43-a1ed-9679118ef9f6"
