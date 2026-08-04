@@ -1,0 +1,145 @@
+# Deterministic sender rules — applied BEFORE any model classification.
+# First matching rule wins. Match is against the From: address (lowercased).
+#   match.address: exact address | match.domain: address ends with @domain or .domain
+# Actions:
+#   label:    one of Reply | Follow Up | Action | FYI | Marketing | Newsletters
+#   archive:  true = archive + apply "Archived by Notion Agent"
+#   tier2:    true = apply "Tier 2 Queue"
+#   notify:   true = include in push notification for the run
+#   note:     free text for humans
+# Rules with proposed: true were appended by a routine and await Robert's promotion
+# (delete the flag to promote, delete the rule to reject).
+
+version: 1
+updated: 2026-08-04
+
+rules:
+  # ── Family — always high priority ────────────────────────────────
+  - match: {address: barbaraluciam@gmail.com}
+    label: Reply
+    tier2: true
+    notify: true
+    note: Barbara McKay (family; special drafting rules in Tier 2)
+  - match: {address: fgavellone@protonmail.com}
+    label: Reply
+    tier2: true
+    notify: true
+    note: Frank Avellone (family)
+  - match: {address: avellone1@sbcglobal.net}
+    label: Reply
+    tier2: true
+    notify: true
+    note: Frank Avellone (family)
+  - match: {address: frankavellonelaw@gmail.com}
+    label: Reply
+    tier2: true
+    notify: true
+    note: Frank Avellone (family)
+
+  # ── Forwarding health — alert, never archive ─────────────────────
+  - match: {address: mailer-daemon@googlemail.com}
+    label: Action
+    notify: true
+    note: Possible ForwardEmail bounce for springbranch.partners — check forwarding health
+  - match: {domain: fe-bounces.springbranch.partners}
+    label: Action
+    notify: true
+    note: ForwardEmail bounce path
+
+  # ── Workstream (ATS) — keep for Tier 3, label FYI, do not archive ─
+  - match: {domain: ashbyhq.com}
+    label: FYI
+    note: ATS — Tier 3 workstream matching
+  - match: {domain: greenhouse.io}
+    label: FYI
+    note: ATS
+  - match: {domain: lever.co}
+    label: FYI
+    note: ATS
+  - match: {domain: myworkdayjobs.com}
+    label: FYI
+    note: ATS
+  - match: {domain: icims.com}
+    label: FYI
+    note: ATS
+  - match: {domain: smartrecruiters.com}
+    label: FYI
+    note: ATS
+
+  # ── Newsletters ──────────────────────────────────────────────────
+  - match: {domain: substack.com}
+    label: Newsletters
+    archive: true
+  - match: {domain: newsletter.datadrivenvc.io}
+    label: Newsletters
+    archive: true
+  - match: {address: hi@next.nyc}
+    label: Newsletters
+    archive: true
+
+  # ── Political fundraising blasts — top Gmail-filter candidates ────
+  - match: {domain: e.abdulformichigan.com}
+    label: Marketing
+    archive: true
+    note: 9+ sends in 3 days observed; prime native-filter candidate
+  - match: {domain: e.zohranfornyc.com}
+    label: Marketing
+    archive: true
+
+  # ── Marketing / promos ───────────────────────────────────────────
+  - match: {domain: partnerstackmail.com}
+    label: Marketing
+    archive: true
+  - match: {domain: c.pxsmail.com}
+    label: Marketing
+    archive: true
+  - match: {address: hello@flaviar.com}
+    label: Marketing
+    archive: true
+  - match: {address: info@spotandtango.com}
+    label: Marketing
+    archive: true
+  - match: {address: hello@wefunder.com}
+    label: Marketing
+    archive: true
+
+  # ── Automated notifications / receipts → FYI, archive ────────────
+  - match: {address: noreply@robinhood.com}
+    label: FYI
+    archive: true
+  - match: {domain: notify.wellsfargo.com}
+    label: FYI
+    archive: true
+  - match: {address: no.reply.alerts@chase.com}
+    label: FYI
+    archive: true
+  - match: {address: venmo@venmo.com}
+    label: FYI
+    archive: true
+  - match: {domain: email.interactivebrokers.com}
+    label: FYI
+    archive: true
+  - match: {address: estatement@cefcu.com}
+    label: FYI
+    archive: true
+  - match: {domain: email.informeddelivery.usps.com}
+    label: FYI
+    archive: true
+  - match: {address: calendar-notification@google.com}
+    label: FYI
+    archive: true
+  - match: {address: notifications-noreply@linkedin.com}
+    label: FYI
+    archive: true
+  - match: {address: ebay@ebay.com}
+    label: FYI
+    archive: true
+  - match: {address: donotreply@upwork.com}
+    label: FYI
+    archive: true
+  - match: {address: payments-noreply@google.com}
+    label: FYI
+    archive: true
+  - match: {address: drive-shares-dm-noreply@google.com}
+    label: FYI
+    archive: true
