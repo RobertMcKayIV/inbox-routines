@@ -1,0 +1,31 @@
+{
+  "_doc": "Deterministic classification rules applied by Tier 1 BEFORE any model judgment. Match on exact 'address' first, then 'domain' suffix. label: category label to apply; archive: remove from INBOX (+ audit label). Rules in 'confirmed' are executed silently. Rules in 'proposed' are NOT executed; runs may append here (with evidence) and they surface in notifications until Robert promotes or deletes them. 'family' senders always get Reply + Tier 2 Queue and stay in inbox.",
+  "family": [
+    "barbaraluciam@gmail.com",
+    "FGAvellone@protonmail.com",
+    "avellone1@sbcglobal.net",
+    "frankavellonelaw@gmail.com"
+  ],
+  "confirmed": [
+    { "domain": "robinhood.com", "label": "FYI", "archive": true, "note": "brokerage notifications" },
+    { "domain": "notify.wellsfargo.com", "label": "FYI", "archive": true, "note": "bank alerts" },
+    { "domain": "chase.com", "address": "no.reply.alerts@chase.com", "label": "FYI", "archive": true, "note": "bank alerts" },
+    { "domain": "mail.schwab.com", "label": "FYI", "archive": true, "note": "brokerage notifications" },
+    { "domain": "info15.citi.com", "label": "FYI", "archive": true, "note": "card statements" },
+    { "address": "venmo@venmo.com", "label": "FYI", "archive": true, "note": "payment notifications" },
+    { "domain": "e.gesa.com", "label": "FYI", "archive": true, "note": "credit union eStatements" },
+    { "address": "donotreply@upwork.com", "label": "FYI", "archive": true, "note": "Upwork transactional" },
+    { "address": "jobalerts-noreply@linkedin.com", "label": "FYI", "archive": true, "note": "job alert digests; Tier 3 job sweep covers ATS mail, alerts stay searchable" },
+    { "address": "notifications-noreply@linkedin.com", "label": "FYI", "archive": true, "note": "LinkedIn social notifications" },
+    { "address": "calendar-notification@google.com", "label": "FYI", "archive": true, "note": "calendar reminders" },
+    { "domain": "e.starbucks.com", "label": "Marketing", "archive": true, "note": "rewards promos" },
+    { "domain": "express.sea1.medallia.com", "label": "FYI", "archive": true, "note": "survey requests" }
+  ],
+  "proposed": [
+    { "domain": "e.abdulformichigan.com", "label": "Marketing", "archive": true, "evidence": "4+ fundraising blasts in 2 days (2026-08-05 pilot)", "question": "Political fundraising as Marketing — OK, or keep civic mail visible?" },
+    { "domain": "e.zohranfornyc.com", "label": "Marketing", "archive": true, "evidence": "recurring fundraising blasts", "question": "same as above" },
+    { "domain": "shared1.ccsend.com", "label": "Marketing", "archive": true, "evidence": "Constant Contact campaign relay", "question": "same as above" },
+    { "family_candidates": ["jesica.avellone@gmail.com", "janet.avellone@gmail.com", "hannah.avellone@gmail.com", "creuge@gmail.com"], "evidence": "appear on family threads with Barbara/Frank", "question": "add to family list?" }
+  ],
+  "filter_suggestions_log": []
+}
