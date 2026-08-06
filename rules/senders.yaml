@@ -1,0 +1,83 @@
+# Deterministic sender rules — applied by the triage routine BEFORE any model judgment.
+# Match on exact sender email, or domain (matches any sender at that domain).
+# label: one of Reply | Action | FYI | Marketing | Newsletters
+# archive: whether to archive after labeling (Marketing/Newsletters/solo-FYI convention)
+#
+# Grows via the learning loop: triage runs propose additions in their notifications;
+# Robert merges them here. High-volume offenders graduate to native Gmail filters.
+#
+# SEED LIST — inferred from the inbox on 2026-08-06. Review before first run.
+
+rules:
+  # --- Newsletters (archived; intel routine mines gate-passers weekly) ---
+  - domain: sacra.com
+    label: Newsletters
+    archive: true
+  - domain: newsletter.datadrivenvc.io
+    label: Newsletters
+    archive: true
+  - sender: newsletters-noreply@linkedin.com
+    label: Newsletters
+    archive: true
+
+  # --- Political fundraising blasts (high volume; also Gmail-filter candidates) ---
+  - domain: e.abdulformichigan.com
+    label: Marketing
+    archive: true
+  - domain: shared1.ccsend.com          # Constant Contact bulk (conradcableforcongress etc.)
+    label: Marketing
+    archive: true
+
+  # --- Consumer promos ---
+  - domain: spotandtango.com
+    label: Marketing
+    archive: true
+  - sender: hello@wefunder.com
+    label: Marketing
+    archive: true
+  - sender: info@mail.joinleland.com
+    label: Marketing
+    archive: true
+  - sender: ebay@reply.ebay.com
+    label: Marketing
+    archive: true
+
+  # --- Receipts, payments, account notifications ---
+  - sender: venmo@venmo.com
+    label: FYI
+    archive: true
+  - domain: affirm.com
+    label: FYI
+    archive: true
+  - domain: notification.capitalone.com
+    label: FYI
+    archive: true
+  - sender: ManageCards@firsttechfed.com
+    label: FYI
+    archive: true
+  - domain: mail.momence.com            # class-booking notifications
+    label: FYI
+    archive: true
+  - sender: amtrak@e-mail.amtrak.com
+    label: FYI
+    archive: true
+
+  # --- System / platform noise ---
+  - sender: no-reply@zoom.us
+    label: FYI
+    archive: true
+  - sender: googledevelopers-noreply@google.com
+    label: FYI
+    archive: true
+  - domain: wixsiteautomations.com
+    label: FYI
+    archive: true
+  - domain: em1.cloudflare.com
+    label: FYI
+    archive: true
+
+# Deliberately NOT ruled (model judgment or family handling applies):
+#   barbaraluciam@gmail.com, FGAvellone@protonmail.com (family — always Reply + queue)
+#   comments-noreply@docs.google.com (a doc comment can need action)
+#   calendar-notification@google.com (invites can need responses)
+#   frontdesk@mylivingyoga.com (real correspondence observed on this address)
