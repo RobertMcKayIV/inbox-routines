@@ -1,0 +1,88 @@
+# Deterministic sender rules — Layer 1 of the triage stack.
+# Tier 1 consults this BEFORE any reasoning. Match on sender address, then sender domain.
+# Seeded 2026-08-07 from the prior Notion instructions + a 14-day inbox recon.
+#
+# Runs may APPEND entries (with a dated comment) when a sender is observed 3+ times with
+# consistent classification; runs must never delete or reclassify existing entries —
+# that's Robert's call in review.
+
+family:
+  # Always Reply + Tier 2 Queue. Never archived, never CRM/Touchpoints.
+  # Special drafting rules in tier2-actioning.md.
+  addresses:
+    - barbaraluciam@gmail.com        # Barbara McKay
+    - FGAvellone@protonmail.com      # Frank Avellone
+    - avellone1@sbcglobal.net        # Frank Avellone
+    - frankavellonelaw@gmail.com     # Frank Avellone
+  # Family-circle participants: threads from these are personal; keep in inbox,
+  # Reply only if Robert is directly addressed / a question is directed at him.
+  circle:
+    - janet.avellone@gmail.com
+    - jesica.avellone@gmail.com
+    - hannah.avellone@gmail.com
+    - Will.wilder.mckay@gmail.com
+
+workstream_ats:
+  # Job-application machinery → label Action + Tier 2 Queue (workstream flag).
+  # Gate passes automatically (active submission responses).
+  domains:
+    - greenhouse.io
+    - us.greenhouse-jobs.com
+    - lever.co
+    - workday.com
+    - myworkdayjobs.com
+    - icims.com
+    - taleo.net
+    - jobvite.com
+    - smartrecruiters.com
+
+workstream_literary:
+  # Literary submission signals are subject-based, not sender-based — see tier3 runbook.
+  subject_markers: [query, submission, manuscript, "full request", "partial request", QueryManager]
+
+newsletters:
+  # Label Newsletters; gate decides archive vs Tier 3 mining. (Civic senders here tend to
+  # gate-PASS via "Find Best Use in Civic Engagement"; that's the gate's call, not this file's.)
+  domains:
+    - mail.beehiiv.com
+    - substack.com
+    - sacra.com                      # Sacra research letters (seen on both addresses)
+    - dsausa.org
+    - socialists.nyc
+    - newsletter.mobilize.us
+    - calendar.luma-mail.com         # Luma event digests (genai-ny etc.)
+
+marketing_archive:
+  # Label Marketing + archive immediately. Gate never applies.
+  domains:
+    - e.abdulformichigan.com         # campaign fundraising blasts, several/day
+    - e.zohranfornyc.com
+    - shared1.ccsend.com             # Constant Contact political blasts (conradcableforcongress)
+    - email.etsy.com
+    - ebay.com
+    - infomails.microsoft.com
+    - h.kajabimail.net
+    - wefunder.com
+    - colemanrg.com                  # survey solicitations
+
+fyi_archive:
+  # Label FYI + archive (receipts, system notifications, no action).
+  addresses:
+    - calendar-notification@google.com
+    - noreply-photos@google.com
+    - noreply@actblue.com            # donation receipts
+  domains:
+    - evconnect.com                  # EV charger session notifications, multiple/day
+    - notifications.wix.com
+    - notification@slack.com
+    - em1.cloudflare.com
+    - email.apple.com                # receipts/updates; genuine Apple Support threads reclassify by content
+
+filter_candidates:
+  # Highest-volume archive-only senders → recommend native Gmail filters
+  # ("apply label, skip inbox"). Zero tokens forever once created. Robert creates these
+  # manually; runs append new candidates below with observed counts.
+  - {sender: e.abdulformichigan.com, action: "Marketing + skip inbox", observed: "5+ in 14d"}
+  - {sender: evconnect.com, action: "FYI + skip inbox", observed: "4+ in 14d"}
+  - {sender: shared1.ccsend.com, action: "Marketing + skip inbox", observed: "2+ in 14d"}
+  - {sender: wefunder.com, action: "Marketing + skip inbox", observed: "2+ in 14d"}

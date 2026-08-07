@@ -1,0 +1,32 @@
+# Canonical Gmail label IDs for rjmckayiv@gmail.com.
+# Verified via list_labels on 2026-08-07. Runbooks use these IDs directly;
+# if any label call errors with an unknown ID, re-run list_labels and update this file.
+#
+# search_threads `label:` queries take IDs, not names.
+
+system:
+  inbox: INBOX          # remove from thread = archive
+  unread: UNREAD
+  important: IMPORTANT  # used for recruiter outreach priority
+
+category:
+  reply: Label_8246006494034532062        # "Reply" — needs Robert's written response
+  follow_up: Label_8150903034372384094    # "Follow Up" — Robert replied, awaiting response
+  action: Label_117                       # "Action" — needs a click/decision, not words
+  fyi: Label_109                          # "FYI" — review-only; archived when solo
+  marketing: Label_114                    # "Marketing" — always solo, always archived
+  newsletters: Label_118                  # "Newsletters" — always solo; archived unless gate-passed... see runbook
+  springbranch: Label_8279485846959165822 # "Springbranch" — applied by existing Gmail filter on ForwardEmail traffic. Do not remove that filter.
+
+state:
+  triaged: Label_123          # "Triaged" — Tier 1 idempotency marker. Tier 1 only processes threads WITHOUT this.
+  tier2_queue: Label_124      # "Tier 2 Queue" — Tier 1 → Tier 2 handoff
+  tier2_done: Label_121       # "Tier 2 Done"
+  tier3_done: Label_122       # "Tier 3 Done"
+  archived_by_agent: Label_116  # "Archived by Notion Agent" — audit marker for agent archives (name kept for continuity)
+
+# Label combination rules (from the original instructions, unchanged):
+# - Reply / Follow Up / Action may coexist.
+# - Marketing and Newsletters are always solo and always archived.
+# - Solo FYI is archived; FYI + (Action|Reply) stays in the inbox.
+# - archived_by_agent is an audit marker, may accompany anything archived.
