@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns='http://www.w3.org/2005/Atom' xmlns:apps='http://schemas.google.com/apps/2006'>
+  <title>inbox-routines filter pack — layer 0 (zero-token) bulk handling</title>
+  <entry>
+    <category term='filter'/><title>Abdul campaign → Newsletters, archive</title><content/>
+    <apps:property name='from' value='info@e.abdulformichigan.com'/>
+    <apps:property name='label' value='Newsletters'/>
+    <apps:property name='shouldArchive' value='true'/>
+  </entry>
+  <entry>
+    <category term='filter'/><title>Zohran campaign → Newsletters, archive</title><content/>
+    <apps:property name='from' value='contact@e.zohranfornyc.com'/>
+    <apps:property name='label' value='Newsletters'/>
+    <apps:property name='shouldArchive' value='true'/>
+  </entry>
+  <entry>
+    <category term='filter'/><title>Data Driven VC → Newsletters, archive</title><content/>
+    <apps:property name='from' value='datadrivenvc@newsletter.datadrivenvc.io'/>
+    <apps:property name='label' value='Newsletters'/>
+    <apps:property name='shouldArchive' value='true'/>
+  </entry>
+  <entry>
+    <category term='filter'/><title>Mostly Metrics → Newsletters, archive</title><content/>
+    <apps:property name='from' value='mostlymetrics@mail.mostlymetrics.com'/>
+    <apps:property name='label' value='Newsletters'/>
+    <apps:property name='shouldArchive' value='true'/>
+  </entry>
+  <entry>
+    <category term='filter'/><title>Google Calendar agenda → FYI, archive</title><content/>
+    <apps:property name='from' value='calendar-notification@google.com'/>
+    <apps:property name='label' value='FYI'/>
+    <apps:property name='shouldArchive' value='true'/>
+  </entry>
+  <entry>
+    <category term='filter'/><title>eBay promos → FYI, archive</title><content/>
+    <apps:property name='from' value='ebay@ebay.com'/>
+    <apps:property name='label' value='FYI'/>
+    <apps:property name='shouldArchive' value='true'/>
+  </entry>
+  <entry>
+    <category term='filter'/><title>LinkedIn notifications → FYI, archive</title><content/>
+    <apps:property name='from' value='notifications-noreply@linkedin.com'/>
+    <apps:property name='label' value='FYI'/>
+    <apps:property name='shouldArchive' value='true'/>
+  </entry>
+  <entry>
+    <category term='filter'/><title>Upwork billing summaries → FYI, archive</title><content/>
+    <apps:property name='from' value='donotreply@upwork.com'/>
+    <apps:property name='label' value='FYI'/>
+    <apps:property name='shouldArchive' value='true'/>
+  </entry>
+  <entry>
+    <category term='filter'/><title>FLO charging notices → FYI, archive</title><content/>
+    <apps:property name='from' value='no-reply@flo.com OR noreply@flo.com'/>
+    <apps:property name='label' value='FYI'/>
+    <apps:property name='shouldArchive' value='true'/>
+  </entry>
+  <entry>
+    <category term='filter'/><title>PayPal receipts → FYI, archive</title><content/>
+    <apps:property name='from' value='service@paypal.com'/>
+    <apps:property name='label' value='FYI'/>
+    <apps:property name='shouldArchive' value='true'/>
+  </entry>
+</feed>

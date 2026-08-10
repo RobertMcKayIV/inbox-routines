@@ -1,0 +1,27 @@
+# Deterministic sender rules for Tier 1 (layer 1 of the token ladder).
+# match: exact sender address OR bare domain (matches any address at it).
+# subject_regex: optional; rule applies only if the subject matches (case-insensitive).
+# action: archive | keep
+# Only list senders whose mail is uniformly one category. When a sender sometimes
+# sends real mail (e.g. dsausa.org, members.ebay.com), leave it out and let the
+# classifier decide.
+#
+# match	subject_regex	label	action
+e.abdulformichigan.com		Newsletters	archive
+e.zohranfornyc.com		Newsletters	archive
+newsletter.datadrivenvc.io		Newsletters	archive
+mail.mostlymetrics.com		Newsletters	archive
+socialists.nyc		Newsletters	archive
+calendar-notification@google.com		FYI	archive
+ebay@ebay.com		FYI	archive
+notifications-noreply@linkedin.com		FYI	archive
+donotreply@upwork.com		FYI	archive
+no-reply@flo.com		FYI	archive
+noreply@flo.com		FYI	archive
+service@paypal.com		FYI	archive
+billing@submittable.com	receipt	FYI	archive
+notifications@email.submittable.com	submitted	FYI	archive
+no_reply@email.apple.com	receipt	FYI	archive
+em1.cloudflare.com		Marketing	archive
+mail.joinleland.com		Marketing	archive
+noreply@onecal.io		Marketing	archive
