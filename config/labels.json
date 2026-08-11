@@ -1,0 +1,19 @@
+{
+  "_comment": "Gmail label name -> labelId, snapshotted 2026-08-11. Search queries must use IDs (label:Label_123). If a label lookup fails mid-run, refresh with list_labels and update this file.",
+  "Reply": "Label_8246006494034532062",
+  "Follow Up": "Label_8150903034372384094",
+  "Action": "Label_117",
+  "FYI": "Label_109",
+  "Marketing": "Label_114",
+  "Newsletters": "Label_118",
+  "Springbranch": "Label_8279485846959165822",
+  "Archived by Notion Agent": "Label_116",
+  "Triaged": "Label_123",
+  "Tier 2 Queue": "Label_124",
+  "Tier 2 Done": "Label_121",
+  "Tier 3 Done": "Label_122",
+  "Signal": "Label_120",
+  "INBOX": "INBOX",
+  "IMPORTANT": "IMPORTANT",
+  "SPAM": "SPAM"
+}

@@ -1,0 +1,20 @@
+# Shared configuration for all email routines.
+account: rjmckayiv@gmail.com
+springbranch_alias: robert@springbranch.partners   # arrives via ForwardEmail; threads carry the Springbranch label
+
+caps:
+  tier1_threads_per_run: 40
+  tier2_threads_per_run: 10
+  tier3_newsletters_per_run: 25
+
+family:
+  barbara_mckay: [barbaraluciam@gmail.com]
+  frank_avellone: [FGAvellone@protonmail.com, avellone1@sbcglobal.net, frankavellonelaw@gmail.com]
+
+notion:
+  life_goals: "collection://35f01712-9793-80d9-a30a-000b32d3c152"
+  people: "collection://d0fba696-df81-4ae9-b43d-ed2bc674edbf"
+  organizations: "collection://37743ee8-aebd-499f-9cd2-c36cb3b8c134"
+  touchpoints: "collection://9ca6df13-01dc-4e96-857e-626c077fd8d8"
+  literary_agents: "collection://734bb170-b247-48c0-9196-90432af742e9"
+  job_applications: "collection://38fe6a14-1e05-4f43-a1ed-9679118ef9f6"

@@ -1,0 +1,113 @@
+# Deterministic sender rules — applied by Tier 1 BEFORE any LLM classification.
+# First match wins. `match.from` is exact address; `match.domain` matches the sender domain.
+# action: keep (leave in inbox) | archive (remove INBOX, add "Archived by Notion Agent")
+# tier2: true adds the "Tier 2 Queue" label; signal: true adds the "Signal" label (newsletter intel).
+# Seeded 2026-08-11 from a live inbox sample. Runs append candidates to rules/proposed.yaml;
+# promote them here by PR after review.
+
+rules:
+  # ── Family — always Reply, always Tier 2 ──────────────────────────
+  - match: {from: barbaraluciam@gmail.com}
+    labels: [Reply]
+    action: keep
+    tier2: true
+    note: Barbara McKay (family)
+  - match: {from: FGAvellone@protonmail.com}
+    labels: [Reply]
+    action: keep
+    tier2: true
+    note: Frank Avellone (family)
+  - match: {from: avellone1@sbcglobal.net}
+    labels: [Reply]
+    action: keep
+    tier2: true
+    note: Frank Avellone (family)
+  - match: {from: frankavellonelaw@gmail.com}
+    labels: [Reply]
+    action: keep
+    tier2: true
+    note: Frank Avellone (family)
+
+  # ── Workstream (job applications) — Action, Tier 2 ────────────────
+  - match: {domain: greenhouse.io}
+    labels: [Action]
+    action: keep
+    tier2: true
+    note: ATS — job application status
+  - match: {domain: lever.co}
+    labels: [Action]
+    action: keep
+    tier2: true
+  - match: {domain: myworkdayjobs.com}
+    labels: [Action]
+    action: keep
+    tier2: true
+
+  # ── Newsletters that map to goals — archive + Signal ──────────────
+  - match: {domain: socialists.nyc}
+    labels: [Newsletters]
+    action: archive
+    signal: true
+    note: civic — Be an Active Citizen
+  - match: {domain: dsausa.org}
+    labels: [Newsletters]
+    action: archive
+    signal: true
+    note: civic
+  - match: {from: newsletter@centerforfiction.org}
+    labels: [Newsletters]
+    action: archive
+    signal: true
+    note: literary — Write and Publish Novels
+
+  # ── Newsletters, gate-fail — archive, no Signal ───────────────────
+  - match: {from: hello@acquired.fm}
+    labels: [Newsletters]
+    action: archive
+  - match: {from: newsletters-noreply@linkedin.com}
+    labels: [Newsletters]
+    action: archive
+
+  # ── FYI — archive ─────────────────────────────────────────────────
+  - match: {from: donotreply@evconnect.com}
+    labels: [FYI]
+    action: archive
+  - match: {from: notifications-noreply@linkedin.com}
+    labels: [FYI]
+    action: archive
+  - match: {from: calendar-notification@google.com}
+    labels: [FYI]
+    action: archive
+  - match: {from: ebay@ebay.com}
+    labels: [FYI]
+    action: archive
+  - match: {from: service@paypal.com}
+    labels: [FYI]
+    action: archive
+
+  # ── Marketing — archive ───────────────────────────────────────────
+  - match: {domain: wearpact.com}
+    labels: [Marketing]
+    action: archive
+  - match: {from: rewards@e.starbucks.com}
+    labels: [Marketing]
+    action: archive
+  - match: {domain: mail.joinleland.com}
+    labels: [Marketing]
+    action: archive
+  - match: {domain: e.abdulformichigan.com}
+    labels: [Marketing]
+    action: archive
+    note: political fundraising blast
+  - match: {domain: e.zohranfornyc.com}
+    labels: [Marketing]
+    action: archive
+    note: political fundraising blast
+  - match: {domain: shared1.ccsend.com}
+    labels: [Marketing]
+    action: archive
+    note: Constant Contact bulk sends (campaign fundraising)
+  - match: {domain: mail.airtable.com}
+    labels: [Marketing]
+    action: archive
+    note: product marketing
