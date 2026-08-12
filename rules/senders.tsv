@@ -1,0 +1,14 @@
+# Deterministic sender rules — checked by Tier 1 / burn-down BEFORE any model judgment.
+# Format (tab-separated): pattern<TAB>match_on<TAB>label<TAB>archive<TAB>notes
+#   pattern:  substring matched case-insensitively against the sender address (or domain)
+#   match_on: address | domain
+#   label:    Marketing | Newsletters | FYI  (deterministic rules never assign Reply/Action)
+#   archive:  yes | no
+# Rules are proposed by routine runs (sender seen 3+ times, uniform disposition) and
+# committed by Robert. Better still: promote stable rules to native Gmail filters (zero
+# tokens) and delete the row here.
+#
+# pattern	match_on	label	archive	notes
+noreply@	address	FYI	yes	generic no-reply senders
+no-reply@	address	FYI	yes	generic no-reply senders
+notifications@github.com	address	FYI	yes	build/PR noise; Action items surface via subject keywords upstream
