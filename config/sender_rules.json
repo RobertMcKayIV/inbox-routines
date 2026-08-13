@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "comment": "Deterministic Tier 1 rules: matched senders get labels applied mechanically, no LLM classification. 'sender' = exact address match; 'domain' = address ends with @domain. labels use display names (IDs resolved via config.json). archive=true also applies 'Archived by Notion Agent'. signal=true adds the Signal label (Tier 3 queue) to Newsletters. source: seed = proposed 2026-08-13 from observed inbox sample — Robert can veto; learned = auto-adopted after 3 consistent classifications.",
+  "rules": [
+    { "sender": "barbaraluciam@gmail.com", "labels": ["Reply", "Tier 2 Queue"], "archive": false, "source": "seed", "note": "family — Barbara" },
+    { "sender": "FGAvellone@protonmail.com", "labels": ["Reply", "Tier 2 Queue"], "archive": false, "source": "seed", "note": "family — Frank" },
+    { "sender": "avellone1@sbcglobal.net", "labels": ["Reply", "Tier 2 Queue"], "archive": false, "source": "seed", "note": "family — Frank" },
+    { "sender": "frankavellonelaw@gmail.com", "labels": ["Reply", "Tier 2 Queue"], "archive": false, "source": "seed", "note": "family — Frank" },
+
+    { "domain": "e.abdulformichigan.com", "labels": ["Marketing"], "archive": true, "source": "seed", "note": "political fundraising blast — veto if civic goal should keep these" },
+    { "sender": "info-conradcableforcongress.com@shared1.ccsend.com", "labels": ["Marketing"], "archive": true, "source": "seed", "note": "political fundraising blast" },
+    { "domain": "e.zohranfornyc.com", "labels": ["Marketing"], "archive": true, "source": "seed", "note": "political fundraising blast" },
+
+    { "sender": "capitalone@notification.capitalone.com", "labels": ["FYI"], "archive": true, "source": "seed", "note": "bank alert" },
+    { "sender": "alerts@notify.wellsfargo.com", "labels": ["FYI"], "archive": true, "source": "seed", "note": "bank alert" },
+    { "sender": "venmo@venmo.com", "labels": ["FYI"], "archive": true, "source": "seed", "note": "payment notification" },
+    { "sender": "calendar-notification@google.com", "labels": ["FYI"], "archive": true, "source": "seed", "note": "calendar reminder" },
+    { "sender": "no-reply@zoom.us", "labels": ["FYI"], "archive": true, "source": "seed", "note": "meeting notification" },
+    { "sender": "no-reply@email.claude.com", "labels": ["FYI"], "archive": true, "source": "seed", "note": "product notification" },
+    { "sender": "donotreply@instantink.hpsmart.com", "labels": ["FYI"], "archive": true, "source": "seed", "note": "printer subscription" },
+    { "sender": "donotreply@upwork.com", "labels": ["FYI"], "archive": true, "source": "seed", "note": "platform notification" },
+    { "sender": "momence@mail.momence.com", "labels": ["FYI"], "archive": true, "source": "seed", "note": "class booking notifications" },
+
+    { "sender": "vivino@m.vivino.com", "labels": ["Marketing"], "archive": true, "source": "seed" },
+    { "sender": "news@wearpact.com", "labels": ["Marketing"], "archive": true, "source": "seed" },
+    { "sender": "hey@superprof.com", "labels": ["Marketing"], "archive": true, "source": "seed" },
+    { "sender": "info@mail.joinleland.com", "labels": ["Marketing"], "archive": true, "source": "seed" },
+    { "sender": "crgsurvey@colemanrg.com", "labels": ["Marketing"], "archive": true, "source": "seed", "note": "survey solicitation" },
+
+    { "sender": "newsletters-noreply@linkedin.com", "labels": ["Newsletters"], "archive": true, "signal": false, "source": "seed", "note": "low-signal digest" },
+    { "sender": "datadrivenvc@newsletter.datadrivenvc.io", "labels": ["Newsletters"], "archive": true, "signal": true, "source": "seed", "note": "VC/operator signal — Springbranch" },
+    { "sender": "celestanews@celesta.vc", "labels": ["Newsletters"], "archive": true, "signal": true, "source": "seed", "note": "deep-tech VC — climate/career signal" },
+    { "sender": "newsletter@centerforfiction.org", "labels": ["Newsletters"], "archive": true, "signal": true, "source": "seed", "note": "literary signal" },
+    { "sender": "tech.action@socialists.nyc", "labels": ["Newsletters"], "archive": true, "signal": true, "source": "seed", "note": "civic engagement signal" }
+  ]
+}

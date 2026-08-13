@@ -1,0 +1,35 @@
+{
+  "account": "rjmckayiv@gmail.com",
+  "professional_alias": "robert@springbranch.partners",
+  "family_senders": {
+    "Barbara McKay": ["barbaraluciam@gmail.com"],
+    "Frank Avellone": ["FGAvellone@protonmail.com", "avellone1@sbcglobal.net", "frankavellonelaw@gmail.com"]
+  },
+  "labels": {
+    "Reply": "Label_8246006494034532062",
+    "Follow Up": "Label_8150903034372384094",
+    "Action": "Label_117",
+    "FYI": "Label_109",
+    "Marketing": "Label_114",
+    "Newsletters": "Label_118",
+    "Springbranch": "Label_8279485846959165822",
+    "Archived by Notion Agent": "Label_116",
+    "Triaged": "Label_123",
+    "Tier 2 Queue": "Label_124",
+    "Tier 2 Done": "Label_121",
+    "Tier 3 Done": "Label_122",
+    "Signal": "Label_120"
+  },
+  "tier1": { "max_threads_per_run": 50, "cadence": "07:00,11:00,15:00,19:00 America/Chicago", "cap_hit_notify_threshold": 3 },
+  "tier2": { "max_threads_per_run": 12, "cadence": "16:00 America/Chicago daily" },
+  "tier3": { "max_newsletters_per_run": 15, "cadence": "Sun 17:00 America/Chicago" },
+  "backlog": { "max_threads_per_run": 50, "cadence": "hourly (temporary)", "drained_threshold": 5 },
+  "notion": {
+    "life_goals_query": "SELECT \"Name\", \"Life Domain\", \"Status\", url FROM \"collection://35f01712-9793-80d9-a30a-000b32d3c152\" WHERE \"Status\" IN ('Active', 'Maintenance') ORDER BY \"Life Domain\", \"Name\"",
+    "people_ds": "collection://d0fba696-df81-4ae9-b43d-ed2bc674edbf",
+    "organizations_ds": "collection://37743ee8-aebd-499f-9cd2-c36cb3b8c134",
+    "touchpoints_ds": "collection://9ca6df13-01dc-4e96-857e-626c077fd8d8",
+    "literary_agents_ds": "collection://734bb170-b247-48c0-9196-90432af742e9",
+    "job_applications_ds": "collection://38fe6a14-1e05-4f43-a1ed-9679118ef9f6"
+  }
+}
